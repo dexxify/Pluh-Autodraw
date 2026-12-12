@@ -13,7 +13,8 @@
   <a href="#draw-your-first-picture">Draw your first picture</a> ·
   <a href="#what-it-can-do">What it can do</a> ·
   <a href="#games-it-knows">Games</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="#disclaimer">Disclaimer</a>
 </p>
 
 Pluh! Autodraw moves your mouse to draw a picture in Roblox drawing games and in MS Paint. It splits the picture into colors, draws them one after another, and can switch colors and layers in the game for you.
@@ -101,9 +102,15 @@ They are made for a maximized window at 1920 x 1080. Each profile's notes say wh
 ## Good to know
 
 - **Windows may warn you** that the file is from an unknown publisher, because the .exe is not code-signed. Each [release](https://github.com/dexxify/Pluh-Autodraw/releases) lists a SHA-256 checksum, so you can check that your download is the real one.
-- **Some games don't allow auto-drawing.** Check the rules before you use it.
 - **Your settings** are stored in `%LOCALAPPDATA%\AutoDraw`, the same folder AutoDraw uses.
 - **The source code is not published.** This repository holds the releases, the changelog and the license notice.
+
+## Disclaimer
+
+> [!WARNING]
+> **You use Pluh! Autodraw at your own risk.** Some games don't allow auto-drawing, and using it there can get you kicked or banned. Check the rules of a game before you draw in it.
+>
+> I am not responsible for bans, kicks, warnings, lost accounts, lost items, lost drawings or anything else that happens because you used this program.
 
 ## What's new in v1.1
 
