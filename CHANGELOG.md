@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.4
+
+- The drawing time shows up much faster after you change something.
+- The Strokes view is drawn on all processor cores.
+
 ## v1.1.3
 
 - Number boxes such as the interval no longer put a 0 back when you clear them.
