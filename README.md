@@ -31,9 +31,10 @@
 2. **Pick one color or color layers** (2 to 48 colors).
 3. **Choose your game** in the Game tab, if it is in the list.
 4. **Press Begin Drawing** and drag the preview into place.
-5. **Press <kbd>Left Shift</kbd>** and let go of the mouse.
+5. **Click into Roblox**, on an empty spot. The game has to be the active window, or nothing gets drawn.
+6. **Press <kbd>Right Alt</kbd>** to start, and let go of the mouse.
 
-<kbd>Backslash</kbd> pauses, <kbd>Left Alt</kbd> stops. You can change the keys in Settings.
+<kbd>Backslash</kbd> pauses and <kbd>Left Alt</kbd> stops, so don't use Alt+Tab to get into Roblox. You can change the keys in Settings. Up to v1.1.4, the start key is <kbd>Left Shift</kbd>.
 
 ## What it can do
 
