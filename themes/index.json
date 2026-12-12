@@ -1,0 +1,295 @@
+{
+ "format": 1,
+ "themes": [
+  {
+   "id": "rainy-night",
+   "name": "Rainy Night",
+   "base": "dark",
+   "colors": {
+    "bg": "#10142B",
+    "surface": "#181D3A",
+    "raised": "#283056",
+    "border": "#39426F",
+    "well": "#0D1024",
+    "canvas": "#141C42",
+    "text": "#EEF0FF",
+    "muted": "#A9B1D9",
+    "accent": "#F2C14E",
+    "onAccent": "#2A1E00"
+   },
+   "picture": {
+    "file": "picture-1.webp",
+    "preview": "preview-1.webp",
+    "fit": "cover",
+    "x": 0.5,
+    "y": 0.34
+   },
+   "effect": {
+    "kind": "rain",
+    "color": "#A9C4FF"
+   },
+   "credit": {
+    "title": "Just Found You",
+    "by": "David Revoy",
+    "license": "CC BY 4.0",
+    "url": "https://www.peppercarrot.com/0_sources/0ther/misc/low-res/2023-09-03_Just-Found-You_by-David-Revoy.jpg"
+   }
+  },
+  {
+   "id": "kiki",
+   "name": "Kiki",
+   "base": "light",
+   "colors": {
+    "bg": "#DDF6FD",
+    "surface": "#F4FCFF",
+    "raised": "#CBEBF6",
+    "border": "#ADD8E7",
+    "well": "#FFFFFF",
+    "canvas": "#C9F5FE",
+    "text": "#1E3A48",
+    "muted": "#456576",
+    "accent": "#CB3570",
+    "onAccent": "#FFFFFF"
+   },
+   "picture": {
+    "file": "picture-1.webp",
+    "preview": "preview-1.webp",
+    "fit": "contain"
+   },
+   "credit": {
+    "title": "Kiki and her piggy bank",
+    "by": "David Revoy (Kiki is the mascot of Krita, by Tyson Tan)",
+    "license": "CC BY-SA 4.0",
+    "url": "https://www.peppercarrot.com/0_sources/0ther/misc/low-res/2021-11-16_kiki-piggy-bank_by-David-Revoy.jpg"
+   }
+  },
+  {
+   "id": "ginger-cat",
+   "name": "Ginger Cat",
+   "base": "light",
+   "colors": {
+    "bg": "#FFEDE6",
+    "surface": "#FFF9F5",
+    "raised": "#FFDFD3",
+    "border": "#F1C8BA",
+    "well": "#FFFFFF",
+    "canvas": "#FFE9DC",
+    "text": "#4A2A22",
+    "muted": "#7A5345",
+    "accent": "#C2451B",
+    "onAccent": "#FFFFFF"
+   },
+   "picture": {
+    "file": "picture-1.webp",
+    "preview": "preview-1.webp",
+    "fit": "contain"
+   },
+   "credit": {
+    "title": "Carrot repairing",
+    "by": "David Revoy",
+    "license": "CC BY 4.0",
+    "url": "https://www.peppercarrot.com/0_sources/0ther/misc/low-res/2016-04-13_carrot-updating-or-repairing_by-David-Revoy.jpg"
+   }
+  },
+  {
+   "id": "sakura",
+   "name": "Sakura",
+   "base": "light",
+   "colors": {
+    "bg": "#FBE4EC",
+    "surface": "#FFF5F8",
+    "raised": "#F7D3DF",
+    "border": "#EBB9CA",
+    "well": "#FFFFFF",
+    "canvas": "#F8D0DD",
+    "text": "#43202E",
+    "muted": "#7A4B5C",
+    "accent": "#C2255C",
+    "onAccent": "#FFFFFF"
+   },
+   "effect": {
+    "kind": "petals",
+    "color": "#E8789A"
+   }
+  },
+  {
+   "id": "balloons",
+   "name": "Heart Balloons",
+   "base": "dark",
+   "colors": {
+    "bg": "#083B3B",
+    "surface": "#0C4746",
+    "raised": "#15605E",
+    "border": "#22756F",
+    "well": "#062F2F",
+    "canvas": "#0E6E69",
+    "text": "#F1FFFB",
+    "muted": "#A9D4CF",
+    "accent": "#FF8585",
+    "onAccent": "#3A0508"
+   },
+   "picture": {
+    "file": "picture-1.webp",
+    "preview": "preview-1.webp",
+    "fit": "cover",
+    "x": 0.62,
+    "y": 0.6
+   },
+   "effect": {
+    "kind": "hearts",
+    "color": "#FF6B7A"
+   },
+   "credit": {
+    "title": "Thank you",
+    "by": "David Revoy",
+    "license": "CC BY 4.0",
+    "url": "https://www.peppercarrot.com/0_sources/0ther/artworks/low-res/2018-11-19_thank-you-patreon-day_by-David-Revoy.jpg"
+   }
+  },
+  {
+   "id": "storybook",
+   "name": "Storybook",
+   "base": "dark",
+   "colors": {
+    "bg": "#1B1024",
+    "surface": "#261833",
+    "raised": "#3B274C",
+    "border": "#513966",
+    "well": "#160C1E",
+    "canvas": "#2A1736",
+    "text": "#F8EEFF",
+    "muted": "#BFA9CF",
+    "accent": "#FFB03A",
+    "onAccent": "#2E1700"
+   },
+   "picture": {
+    "file": "picture-1.webp",
+    "preview": "preview-1.webp",
+    "fit": "cover",
+    "x": 0.42,
+    "y": 0.5
+   },
+   "effect": {
+    "kind": "fireflies",
+    "color": "#FFD67A"
+   },
+   "credit": {
+    "title": "Enchanted Pages",
+    "by": "David Revoy",
+    "license": "CC BY 4.0",
+    "url": "https://www.peppercarrot.com/0_sources/0ther/artworks/low-res/2025-03-26_Enchanted-Pages_by-David-Revoy.jpg"
+   }
+  },
+  {
+   "id": "winter",
+   "name": "Winter",
+   "base": "dark",
+   "colors": {
+    "bg": "#07222C",
+    "surface": "#0C2D39",
+    "raised": "#184757",
+    "border": "#28606F",
+    "well": "#051A22",
+    "canvas": "#0C3542",
+    "text": "#EAFBFF",
+    "muted": "#9CC4CF",
+    "accent": "#7FE3F5",
+    "onAccent": "#04252D"
+   },
+   "picture": {
+    "file": "picture-1.webp",
+    "preview": "preview-1.webp",
+    "fit": "cover",
+    "x": 0.34,
+    "y": 0.5
+   },
+   "effect": {
+    "kind": "snow",
+    "color": "#FFFFFF"
+   },
+   "credit": {
+    "title": "Winter Fairies",
+    "by": "David Revoy",
+    "license": "CC BY 4.0",
+    "url": "https://www.peppercarrot.com/0_sources/0ther/artworks/low-res/2020-12-21_Winter-Fairies_by-David-Revoy.jpg"
+   }
+  },
+  {
+   "id": "lotus-lake",
+   "name": "Lotus Lake",
+   "base": "dark",
+   "colors": {
+    "bg": "#0B1640",
+    "surface": "#121F52",
+    "raised": "#203070",
+    "border": "#34468E",
+    "well": "#091236",
+    "canvas": "#123A7A",
+    "text": "#F0F3FF",
+    "muted": "#AAB6E6",
+    "accent": "#FF8FA3",
+    "onAccent": "#3B0614"
+   },
+   "picture": {
+    "file": "picture-1.webp",
+    "preview": "preview-1.webp",
+    "fit": "cover",
+    "x": 0.5,
+    "y": 0.4
+   },
+   "credit": {
+    "title": "A Dreamer's Lake",
+    "by": "David Revoy",
+    "license": "CC BY 4.0",
+    "url": "https://www.peppercarrot.com/0_sources/0ther/artworks/low-res/2025-03-21_A-Dreamer-s-Lake_by-David-Revoy.jpg"
+   }
+  },
+  {
+   "id": "cozy",
+   "name": "Cozy",
+   "base": "light",
+   "colors": {
+    "bg": "#F1E6D0",
+    "surface": "#FBF5E8",
+    "raised": "#E9DABB",
+    "border": "#D6C39C",
+    "well": "#FFFDF8",
+    "canvas": "#E5D3AE",
+    "text": "#3B2A1A",
+    "muted": "#69543B",
+    "accent": "#47701F",
+    "onAccent": "#FFFFFF"
+   },
+   "picture": {
+    "file": "picture-1.webp",
+    "preview": "preview-1.webp",
+    "fit": "cover",
+    "x": 0.52,
+    "y": 0.5
+   },
+   "credit": {
+    "title": "Cozy",
+    "by": "David Revoy",
+    "license": "CC BY 4.0",
+    "url": "https://www.peppercarrot.com/0_sources/0ther/artworks/low-res/2023-11-22_Cozy_by-David-Revoy.jpg"
+   }
+  },
+  {
+   "id": "midnight",
+   "name": "Midnight",
+   "base": "dark",
+   "colors": {
+    "bg": "#000000",
+    "surface": "#0B0C10",
+    "raised": "#1D2027",
+    "border": "#31363F",
+    "well": "#000000",
+    "canvas": "#14161B",
+    "text": "#F4F6FA",
+    "muted": "#9AA3B2",
+    "accent": "#6EA8FF",
+    "onAccent": "#04152F"
+   }
+  }
+ ]
+}
