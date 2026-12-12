@@ -13,6 +13,7 @@ Pluh! Autodraw is a fork of [AutoDraw](https://github.com/auto-draw/autodraw) v2
 ## OFL-1.1
 
 - **Inter** typeface (inside Avalonia.Fonts.Inter), Copyright (c) The Inter Project Authors (https://github.com/rsms/inter). License: [OFL-1.1](licenses/OFL-1.1.txt).
+- **Dela Gothic One**, Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic), and **Zen Kaku Gothic New**, Copyright 2022 The Zen Project Authors (https://github.com/googlefonts/zen-kakugothic). Used on the website. License: [OFL-1.1](licenses/OFL-1.1.txt).
 
 ## BSD-3-Clause
 
