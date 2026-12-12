@@ -2,7 +2,7 @@
   <img src="images/banner.png" alt="Pluh! Autodraw. Your mouse draws any picture, stroke by stroke. Three anime portraits, each half finished and half bare pen strokes." width="100%">
 </p>
 
-<h3 align="center">Free auto draw bot for Windows: turns any image into a drawing in Roblox, MS Paint and more</h3>
+<h3 align="center">Free Roblox auto draw bot for Windows: your mouse draws any image in Free Draw, Spray Paint and more</h3>
 
 <p align="center">
   <a href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.4/Pluh-Autodraw-v1.1.4.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
@@ -73,13 +73,14 @@
 
 ## Where it works
 
-**Anywhere you can draw with the mouse:** games, paint programs, whiteboards. It is made with Roblox players in mind, so some setups are ready to go. A setup changes colors and layers for you.
+**Made for Roblox drawing games.** These have a ready-made setup that changes colors and layers for you:
 
-| Roblox | On your PC | Everything else |
-|---|---|---|
-| Free Draw<br>Spray Paint<br>Space Draw<br>Blox Art Studio | MS Paint | Draw in one color right away, or make your own setup in the Game tab |
+| Free Draw | Spray Paint | Space Draw | Blox Art Studio |
+|---|---|---|---|
 
-The ready-made setups expect a maximized window at 1920 x 1080.
+**Any other game works too**, as long as you draw in it with the mouse. Use one color right away, or make your own setup in the Game tab.
+
+The ready-made setups expect Roblox maximized at 1920 x 1080.
 
 ## Good to know
 
