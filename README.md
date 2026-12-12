@@ -61,9 +61,17 @@ Transparent PNGs work as they are. For other pictures, point at the background: 
 
 ### Know what you get before you start
 
-The Strokes view shows every line the mouse will draw. The time estimate updates as you change the settings.
+The Strokes view shows every line the mouse will draw. The time above Begin Drawing covers the whole job, including the clicks in the game that change colors and layers, and it updates as you change the settings.
 
 <img src="images/stroke-plan.png" alt="The Strokes view: the portrait made of separate pen strokes, with thin grey lines where the pen is up" width="100%">
+
+### Watch the time run down
+
+While it draws, a small panel next to the picture shows how long is left, which color it is on and which stroke.
+
+<p align="center">
+  <img src="images/time-left.png" alt="A half-finished portrait with a small dark panel at its corner: 0:57 left, layer 13 of 14, stroke 336 of 838" width="480">
+</p>
 
 ### Pick how the pen moves
 
@@ -112,7 +120,12 @@ They are made for a maximized window at 1920 x 1080. Each profile's notes say wh
 >
 > I am not responsible for bans, kicks, warnings, lost accounts, lost items, lost drawings or anything else that happens because you used this program.
 
-## What's new in v1.1
+## What's new in v1.1.1
+
+- Time left for the whole drawing, shown while it draws.
+- An accurate drawing time that learns the real speed of your PC.
+
+### What's new in v1.1
 
 - A redesigned window with dark and light themes and new icons.
 - A better color split: bright colors stay bright, edges are clean, thin lines stay whole.
@@ -121,7 +134,7 @@ They are made for a maximized window at 1920 x 1080. Each profile's notes say wh
 
 ### What's new in v1.0
 
-Color layers, game profiles, new drawing algorithms, pause and resume, and more. The full list for both versions is in the [changelog](CHANGELOG.md).
+Color layers, game profiles, new drawing algorithms, pause and resume, and more. The full list for every version is in the [changelog](CHANGELOG.md).
 
 ## Contact
 

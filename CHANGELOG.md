@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.1
+
+- **Time left while drawing.** The panel next to the drawing now counts down to the end of the whole drawing. It follows the strokes as they are drawn and waits while you pause.
+- **The drawing time is accurate.** It used to count only the waits from your speed settings, so fast drawings showed a few seconds and took far longer. Now it counts every mouse move, the start delay, and everything a game profile clicks and types to change colors and layers.
+- Each drawing is timed, and the next estimate uses the real speed of your PC.
+- The panel has a dark background, so you can read it on any game. It also says when the program is changing colors.
+- All colors are planned before the first stroke, several at once.
+
 ## v1.1
 
 ### Colors
