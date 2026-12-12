@@ -46,6 +46,7 @@ img,canvas,svg{display:block}
 .btn{transition:color .18s,transform .18s var(--snap)}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff 50%,var(--ink) 50%) 100% 0/200% 100%;transform:skewX(-12deg);transition:background-position .24s cubic-bezier(.3,0,.2,1)}
 .btn:hover{color:var(--ink)}
+.btn::after{content:"";position:absolute;inset:0 0 -4px}
 .btn:hover{transform:translateY(-3px)}
 .btn:hover::before{background-position:0 0}
 .btn:active{transform:translate(3px,3px)}
@@ -107,13 +108,10 @@ section{position:relative;padding:clamp(56px,7.4vw,112px) var(--pad)}
 .key button:active,.key button.down{transform:translateY(6px);box-shadow:0 2px 0 var(--ink);background:var(--mint)}
 .seen .click .cur{animation:tap .62s .45s both}
 .seen .click .burst{animation:burst .34s .78s both;transform-origin:0 0}
-.seen .key button:not(.down){animation:push .34s .95s}
-.steps li:hover .click .cur{animation:tap2 .4s}
-.steps li:hover .click .burst{animation:burst2 .34s .14s}
+.seen .key button{animation:push .34s .95s}
 @keyframes tap{0%{transform:translate(46px,40px) rotate(12deg)}52%{transform:none}68%{transform:translate(2px,2px) scale(.86)}100%{transform:none}}
 @keyframes tap2{0%,100%{transform:none}35%{transform:translate(2px,2px) scale(.86)}}
 @keyframes burst{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:none}}
-@keyframes burst2{0%{transform:scale(.5)}60%{transform:scale(1.18)}100%{transform:none}}
 @keyframes push{45%{transform:translateY(6px);box-shadow:0 2px 0 var(--ink);background:var(--mint)}}
 .js .steps li:not(.seen){visibility:hidden}
 .js .steps li.seen{animation:slam .26s steps(4,end) both;animation-delay:var(--late,0s)}
@@ -125,9 +123,12 @@ section{position:relative;padding:clamp(56px,7.4vw,112px) var(--pad)}
 .pic canvas{width:100%;height:100%}
 .ink p{max-width:31em;margin-top:24px}
 .swatches{display:grid;grid-template-columns:repeat(8,minmax(44px,1fr));gap:10px 6px;margin:34px 10px 0}
-.swatches button{transition:transform .2s var(--snap),box-shadow .12s;height:64px;border:0;padding:0;background:var(--c);transform:skewX(-12deg);box-shadow:0 0 0 2px #5b5763}
-.swatches button:hover{transform:translateY(-7px) skewX(-12deg);box-shadow:0 0 0 4px #fff}
-.swatches button[aria-pressed=true]{box-shadow:0 0 0 6px var(--mint)}
+.swatches button{position:relative;height:64px;border:0;padding:0;background:none;transform:skewX(-12deg)}
+.swatches button::after{content:"";position:absolute;inset:-5px -3px}
+.swatches button::before{content:"";position:absolute;inset:0;background:var(--c);box-shadow:0 0 0 2px #5b5763;transition:transform .2s var(--snap),box-shadow .12s}
+.swatches button:hover{z-index:1}
+.swatches button:hover::before{transform:translateY(-7px);box-shadow:0 0 0 4px #fff}
+.swatches button[aria-pressed=true]::before{box-shadow:0 0 0 6px var(--mint)}
 #which{min-height:1.6em;font-variant-numeric:tabular-nums}
 
 /* White: how the pen moves */
@@ -170,7 +171,8 @@ details p{padding:0 44px 24px 0;max-width:38em}
 .js .rest{visibility:hidden}
 .js .end .cur{transform:translate(90px,70px) rotate(14deg);transition:transform .42s var(--snap)}
 .js .drawn .cur{transform:none;transition-delay:1.05s}
-.js .drawn:has(.btn:hover) .cur{transform:translate(-16px,-12px) rotate(-7deg);transition-delay:0s}
+.js .drawn.rested .cur{transition-delay:0s}
+.js .drawn:has(.btn:hover) .cur{transform:translate(-16px,-12px) rotate(-7deg)}
 .js .drawn .rest{visibility:visible;transition:visibility 0s 1.05s}
 @keyframes draw{to{stroke-dashoffset:0}}
 footer{background:var(--ink);color:#cfccd6;padding:48px var(--pad) 56px;font-size:1rem}
@@ -408,6 +410,15 @@ html{scroll-behavior:auto}
   const land = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => { e.target.style.setProperty('--late', i * .08 + 's'); e.target.classList.add('seen'); land.unobserve(e.target); }), { threshold: .2 });
   panels.forEach(p => land.observe(p));
 
+  // Step 5 clicks when you point at it. The click always plays to the end, also when the mouse is already gone.
+  const tap = document.querySelector('.click'), moving = el => el.getAnimations().some(a => a.playState === 'running');
+  tap.closest('li').onpointerenter = () => {
+    const arrow = tap.querySelector('.cur'), lines = tap.querySelector('.burst');
+    if (still || !tap.closest('.seen') || moving(arrow) || moving(lines)) return;
+    arrow.animate([{ transform: 'none' }, { transform: 'translate(3px,3px) scale(.84)', offset: .38 }, { transform: 'none' }], { duration: 420, easing: 'ease-in-out' });
+    lines.animate([{ transform: 'none' }, { transform: 'scale(.72)', offset: .35 }, { transform: 'scale(1.2)', offset: .7 }, { transform: 'none' }], { duration: 460, easing: 'ease-in-out' });
+  };
+
   // The key does here what it does in the app: it starts the drawing
   const alt = $('alt');
   const press = () => { $('top').scrollIntoView(); if (play.textContent === 'Keep drawing' || play.textContent === 'Draw it again') play.click(); };
@@ -418,20 +429,33 @@ html{scroll-behavior:auto}
   // One color at a time
   const layers = $('layers'), which = $('which'), swatches = [...document.querySelectorAll('.swatches button')];
   near(layers, () => load('blue').then(picture => {
-    const ctx = pen(layers, 710, 4.2), strokes = strokesOf(picture); let locked = -1, shown;
+    const strokes = strokesOf(picture), view = layers.getContext('2d'), { width: w, height: h } = layers;
+    const sheet = () => Object.assign(document.createElement('canvas'), { width: w, height: h });
+    const full = sheet(), before = sheet(), after = sheet(); let locked = -1, shown, fade = 0;
+    const base = pen(full, 710, 4.2), next = pen(after, 710, 4.2), old = before.getContext('2d');
+    base.fillStyle = next.fillStyle = '#121016'; base.fillRect(0, 0, 710, 1000); strokes.forEach(s => ink(base, s));
+    // Fades from what is on screen now to the picture with one color marked
     const show = layer => {
-      if (shown === layer) return; shown = layer;
-      ctx.globalAlpha = 1; ctx.fillStyle = '#121016'; ctx.fillRect(0, 0, 710, 1000);
-      ctx.globalAlpha = layer < 0 ? 1 : .17; strokes.forEach(s => ink(ctx, s));
-      if (layer >= 0) { ctx.globalAlpha = 1; strokes.filter(s => s.color === layer).forEach(s => ink(ctx, s, '#3ddab4')); }
+      if (shown === layer) return;
+      const first = shown === undefined; shown = layer;
+      next.globalAlpha = 1; next.fillRect(0, 0, 710, 1000);
+      next.globalAlpha = layer < 0 ? 1 : .2; next.drawImage(full, 0, 0, 710, 710 * h / w); next.globalAlpha = 1;
+      if (layer >= 0) strokes.forEach(s => { if (s.color === layer) ink(next, s, '#3ddab4'); });
+      old.drawImage(layers, 0, 0); cancelAnimationFrame(fade);
+      const start = performance.now(), step = now => {
+        const t = first || still ? 1 : Math.min(1, Math.max(0, now - start) / 160);
+        view.globalAlpha = 1; view.drawImage(before, 0, 0); view.globalAlpha = t; view.drawImage(after, 0, 0);
+        if (t < 1) fade = requestAnimationFrame(step);
+      };
+      step(start);
       which.textContent = layer < 0 ? 'Pick a color to see where it goes.' : `Color ${layer + 1} of ${picture.layers.length}: ${picture.layers[layer].s.length} strokes, marked in mint.`;
     };
     show(-1);
     swatches.forEach((b, i) => {
       b.onpointerenter = e => { if (e.pointerType === 'mouse') show(i); };
-      b.onpointerleave = e => { if (e.pointerType === 'mouse') show(locked); };
       b.onclick = () => { locked = locked === i ? -1 : i; swatches.forEach((x, n) => x.setAttribute('aria-pressed', n === locked)); show(locked); };
     });
+    document.querySelector('.swatches').onpointerleave = () => show(locked);
   }).catch(() => { which.textContent = 'The picture did not load. Reload the page to see it.'; }));
 
   // Four ways to move the pen
@@ -445,7 +469,7 @@ html{scroll-behavior:auto}
   const she = $('she');
   near(she, () => load('pink').then(picture => drawing(she, pen(she, 710, 3.3), strokesOf(picture), 4.5)).catch(() => {}));
 
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { e[0].target.classList.add('drawn'); o.disconnect(); } }, { threshold: .4 }).observe($('end'));
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { const end = e[0].target; end.classList.add('drawn'); setTimeout(() => end.classList.add('rested'), 1600); o.disconnect(); } }, { threshold: .4 }).observe($('end'));
 })();
 </script>
 </body>
