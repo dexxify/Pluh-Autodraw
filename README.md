@@ -1,6 +1,6 @@
-<h1 align="center">
-  <img src="images/banner.png" alt="Pluh! Autodraw. Takes your mouse and draws your picture, stroke by stroke." width="100%">
-</h1>
+<p align="center">
+  <img src="images/banner.png" alt="Pluh! Autodraw. Your mouse draws any picture, stroke by stroke. Three anime portraits, each half finished and half bare pen strokes." width="100%">
+</p>
 
 <p align="center">
   <a href="https://github.com/dexxify/Pluh-Autodraw/releases/latest/download/Pluh-Autodraw.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
@@ -9,141 +9,94 @@
 </p>
 
 <p align="center">
-  One file for Windows 10 and 11 (64-bit). Nothing to install.<br>
-  <a href="#draw-your-first-picture">Draw your first picture</a> ·
-  <a href="#what-it-can-do">What it can do</a> ·
-  <a href="#games-it-knows">Games</a> ·
+  One file for Windows 10 and 11. Nothing to install.<br>
+  <a href="#draw-your-first-picture">How to start</a> ·
+  <a href="#where-it-works">Where it works</a> ·
+  <a href="https://www.virustotal.com/gui/file/07bde493d7bdbcf559f4c92ef218ca41f24fc3d668d3fd7349342546f64a2557">VirusTotal scan</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="#disclaimer">Disclaimer</a>
 </p>
 
-Pluh! Autodraw moves your mouse to draw a picture in Roblox drawing games and in MS Paint. It splits the picture into colors, draws them one after another, and can switch colors and layers in the game for you.
-
 <p align="center">
-  <img src="images/drawing.gif" alt="Animation: a catgirl portrait drawn color by color, from the lightest color to the black outlines" width="420"><br>
-  <sub>The program's own plan for this picture: 5,459 strokes in 14 colors. Sped up.</sub>
+  <img src="images/drawing.gif" alt="Animation: three anime portraits drawn color by color at the same time" width="100%"><br>
+  <sub>The program's own strokes for these three pictures, sped up.</sub>
 </p>
 
 ## Draw your first picture
 
-1. **Open an image.** Use the Open image button, drop a file on the window, or paste with Ctrl+V.
-2. **Choose the colors.** One color draws with whatever you have selected in the game. Color layers splits the picture into 2 to 48 colors.
-3. **Choose the game** in the Game tab, if yours is in the list. Pick a brush or pen in the game yourself.
-4. **Press Begin Drawing** and drag the preview to where the drawing should go.
-5. **Press Left Shift** to start. Keep your hands off the mouse until it is done.
+1. **Open an image**, drop it on the window, or paste it.
+2. **Pick one color or color layers** (2 to 48 colors).
+3. **Choose your game** in the Game tab, if it is in the list.
+4. **Press Begin Drawing** and drag the preview into place.
+5. **Press <kbd>Left Shift</kbd>** and let go of the mouse.
 
-| Key | What it does |
-|---|---|
-| <kbd>Left Shift</kbd> | Start drawing |
-| <kbd>Backslash</kbd> | Pause, and carry on from the same spot |
-| <kbd>Left Alt</kbd> | Stop |
-
-You can change the keys in Settings.
+<kbd>Backslash</kbd> pauses, <kbd>Left Alt</kbd> stops. You can change the keys in Settings.
 
 ## What it can do
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="images/app-light.png">
-  <img src="images/app-dark.png" alt="The main window: the picture on the left, the settings on the right, and the estimated drawing time above the Begin Drawing button" width="100%">
+  <img src="images/app-dark.png" alt="The main window: the picture on the left, the settings on the right, and the drawing time above the Begin Drawing button" width="100%">
 </picture>
 
-### Colors that stay true
-
-Small bright spots keep their color, like the red eyes here. Point at a color in the list to see where it is in the picture, and untick the ones you don't want drawn.
-
-<img src="images/color-layers.png" alt="The layer list. The pointer is on a pink, and the pink inner hair is marked yellow in the picture" width="100%">
-
-### Remove the background with one click
-
-Transparent PNGs work as they are. For other pictures, point at the background: everything that would go is marked before you click.
-
-<img src="images/pick-background.png" alt="Picking a background color: a magnifier shows the color code, and the area that would be removed is marked yellow" width="100%">
-
-### Know what you get before you start
-
-The Strokes view shows every line the mouse will draw. The time above Begin Drawing covers the whole job, including the clicks in the game that change colors and layers, and it updates as you change the settings.
-
-<img src="images/stroke-plan.png" alt="The Strokes view: the portrait made of separate pen strokes, with thin grey lines where the pen is up" width="100%">
-
-### Watch the time run down
-
-While it draws, a small panel next to the picture shows how long is left, which color it is on and which stroke.
-
-<p align="center">
-  <img src="images/time-left.png" alt="A half-finished portrait with a small dark panel at its corner: 0:57 left, layer 13 of 14, stroke 336 of 838" width="480">
-</p>
-
-### Pick how the pen moves
-
-Green is the path of the pen, grey is what gets filled. Auto picks between Zigzag fill and DFS for each color.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="images/color-layers.png" alt="The layer list: pointing at a pink marks the pink hair in the picture" width="100%"><br>
+      <b>Colors that stay true</b><br>
+      Small bright spots survive. Point at a color to find it in the picture, untick it to skip it.
+    </td>
+    <td width="50%" valign="top">
+      <img src="images/pick-background.png" alt="Picking a background color: everything that would go is marked yellow" width="100%"><br>
+      <b>Background gone in one click</b><br>
+      See what goes before you click. Transparent PNGs work as they are.
+    </td>
+  </tr>
+</table>
 
 <img src="images/algorithms.png" alt="The same eyes drawn four ways: DFS, Zigzag fill, Centerline and Stipple dots" width="100%">
 
-### And when things go wrong
+<img align="right" src="images/time-left.png" alt="A half-finished portrait with a small panel at its corner: 0:57 left, layer 13 of 14, stroke 336 of 838" width="320">
 
-- **Paused or stopped by accident?** Drawings can continue from the last finished stroke, even after a crash.
-- **Fast strokes break into dots?** Max pen speed keeps them joined in games that stamp the brush once per frame.
-- **Stray dots everywhere?** Skip specks joins them to the color around them.
-- **Closing for today?** The program can keep your image and every setting for next time.
+**Four ways to move the pen.** Auto picks a good one for each color.
 
-## Games it knows
+**The real time, up front.** It includes the color and layer changes, and counts down while it draws.
 
-<img align="right" src="images/game-profile.png" alt="The Game tab with the Free Draw profile selected" width="300">
+**Pause, stop, continue.** Even after a crash, it carries on from the last finished stroke.
 
-A game profile clicks and types in the game between colors. Five come with the program.
-
-**Enter each color and give it its own layer:**
-- Free Draw
-- Spray Paint
-- Space Draw
-- Blox Art Studio
-
-**Enters each color, all on one canvas:**
-- MS Paint
-
-They are made for a maximized window at 1920 x 1080. Each profile's notes say what to have open in the game.
-
-**Your game is not here?** Press New in the Game tab and add the steps yourself: click, type, press a key, wait. You can pick positions straight from the screen and test the steps before drawing.
+**Every line, before you start.** The Strokes view shows what the mouse will do.
 
 <br clear="both">
 
+## Where it works
+
+**Anywhere you can draw with the mouse:** games, paint programs, whiteboards. It is made with Roblox players in mind, so some setups are ready to go. A setup changes colors and layers for you.
+
+| Roblox | On your PC | Everything else |
+|---|---|---|
+| Free Draw<br>Spray Paint<br>Space Draw<br>Blox Art Studio | MS Paint | Draw in one color right away, or make your own setup in the Game tab |
+
+The ready-made setups expect a maximized window at 1920 x 1080.
+
 ## Good to know
 
-- **Windows may warn you** that the file is from an unknown publisher, because the .exe is not code-signed. Each [release](https://github.com/dexxify/Pluh-Autodraw/releases) lists a SHA-256 checksum, so you can check that your download is the real one.
-- **Your settings** are stored in `%LOCALAPPDATA%\AutoDraw`, the same folder AutoDraw uses.
-- **The source code is not published.** This repository holds the releases, the changelog and the license notice.
+- **Windows may warn you** about an unknown publisher, because the program is not code-signed.
+- **Check it yourself:** the release notes have a VirusTotal scan and a SHA-256 checksum.
+- **The source code is not published.** Your settings are in `%LOCALAPPDATA%\AutoDraw`.
 
 ## Disclaimer
 
 > [!WARNING]
-> **You use Pluh! Autodraw at your own risk.** Some games don't allow auto-drawing, and using it there can get you kicked or banned. Check the rules of a game before you draw in it.
+> **You use Pluh! Autodraw at your own risk.** Some games don't allow auto-drawing and may kick or ban you. Check the rules first.
 >
-> I am not responsible for bans, kicks, warnings, lost accounts, lost items, lost drawings or anything else that happens because you used this program.
+> I am not responsible for bans, kicks, lost accounts, lost items, lost drawings or anything else that happens because you used this program.
 
-## What's new in v1.1.1
+<a name="whats-new-in-v10"></a>
 
-- Time left for the whole drawing, shown while it draws.
-- An accurate drawing time that learns the real speed of your PC.
+## Contact and credits
 
-### What's new in v1.1
+Questions, bugs or a game you want added: [Discord server](https://discord.gg/D8tUbwWE3g), or **@pluhion** on Discord. New in each version: [changelog](CHANGELOG.md).
 
-- A redesigned window with dark and light themes and new icons.
-- A better color split: bright colors stay bright, edges are clean, thin lines stay whole.
-- Transparent backgrounds by default, shown as a checkerboard.
-- A clear highlight while picking a background color, and after.
+**Art:** the blue-haired character is by [TheVoidful](https://thevoidful.newgrounds.com) on Newgrounds. I don't know who made the other two. None of it is my work or covered by the license. If one is yours, message @pluhion and I will credit you or take it down.
 
-### What's new in v1.0
-
-Color layers, game profiles, new drawing algorithms, pause and resume, and more. The full list for every version is in the [changelog](CHANGELOG.md).
-
-## Contact
-
-Questions, bugs or a game you want added: join the [Discord server](https://discord.gg/D8tUbwWE3g) or message **@pluhion** on Discord.
-
-## Credits
-
-Pluh! Autodraw is a fork of [AutoDraw](https://github.com/auto-draw/autodraw) Open Beta v2.2b by AlexDalas and Siydge (commit [`7825002`](https://github.com/auto-draw/autodraw/commit/7825002)), used under the MIT license. Thank you for the original program. They did not make or endorse this version.
-
-The original copyright and license notice is in [LICENSE](LICENSE) and applies to their code. The program also uses Avalonia, SkiaSharp, SharpHook and Newtonsoft.Json, which are under the MIT license.
-
-The catgirl is not our artwork and is not covered by that license. If you drew her, message @pluhion on Discord and we will credit you or take her down.
+**Program:** a fork of [AutoDraw](https://github.com/auto-draw/autodraw) v2.2b by AlexDalas and Siydge, who did not make or endorse this version. Their [license](LICENSE) applies to their code. It also uses Avalonia, SkiaSharp, SharpHook and Newtonsoft.Json (MIT).
