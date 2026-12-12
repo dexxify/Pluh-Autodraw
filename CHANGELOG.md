@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.5
+
+- The start key is Right Alt by default.
+
 ## v1.1.4
 
 - The drawing time shows up much faster after you change something.

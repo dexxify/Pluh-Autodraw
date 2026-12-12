@@ -5,7 +5,7 @@
 <h3 align="center">Free Roblox auto draw bot for Windows: your mouse draws any image in Free Draw, Spray Paint and more</h3>
 
 <p align="center">
-  <a href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.4/Pluh-Autodraw-v1.1.4.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
+  <a href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.5/Pluh-Autodraw-v1.1.5.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
   &nbsp;
   <a href="https://discord.gg/D8tUbwWE3g"><img src="images/discord.png" alt="Join the Discord" height="46"></a>
 </p>
@@ -15,7 +15,7 @@
   <a href="https://dexxify.github.io/Pluh-Autodraw/">Website</a> ·
   <a href="#draw-your-first-picture">How to start</a> ·
   <a href="#where-it-works">Where it works</a> ·
-  <a href="https://www.virustotal.com/gui/file/c441cc584e9e217f6ea3e7855c49f33e346887a35f0c6764692d8557c25289a7">VirusTotal scan</a> ·
+  <a href="https://www.virustotal.com/gui/file/88034e8e97974baa0ffed73266b2ea3a1020a7280b655c2e5c1a0b19a7e2545c">VirusTotal scan</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="#disclaimer">Disclaimer</a>
 </p>
@@ -34,7 +34,7 @@
 5. **Click into Roblox**, on an empty spot. The game has to be the active window, or nothing gets drawn.
 6. **Press <kbd>Right Alt</kbd>** to start, and let go of the mouse.
 
-<kbd>Backslash</kbd> pauses and <kbd>Left Alt</kbd> stops, so don't use Alt+Tab to get into Roblox. You can change the keys in Settings. Up to v1.1.4, the start key is <kbd>Left Shift</kbd>.
+<kbd>Backslash</kbd> pauses and <kbd>Left Alt</kbd> stops, so don't use Alt+Tab to get into Roblox. You can change the keys in Settings.
 
 ## What it can do
 
