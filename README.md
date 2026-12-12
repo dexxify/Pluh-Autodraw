@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.png" alt="Pluh! Autodraw. Your mouse draws any picture, stroke by stroke. Three anime portraits, each half finished and half bare pen strokes." width="100%">
+  <img src="images/banner.png" alt="Pluh! Autodraw. Auto draw any picture in Roblox. Three anime characters drawn by the program." width="100%">
 </p>
 
 <h3 align="center">Free Roblox auto draw bot for Windows: your mouse draws any image in Free Draw, Spray Paint and more</h3>
@@ -27,12 +27,17 @@
 
 ## Draw your first picture
 
-1. **Open an image**, drop it on the window, or paste it.
-2. **Pick one color or color layers** (2 to 48 colors).
-3. **Choose your game** in the Game tab, if it is in the list.
-4. **Press Begin Drawing** and drag the preview into place.
-5. **Click into Roblox**, on an empty spot. The game has to be the active window, or nothing gets drawn.
-6. **Press <kbd>Right Alt</kbd>** to start, and let go of the mouse.
+**In the app**
+
+1. **Open an image.** Drop it on the window, or paste it.
+2. **Pick the colors.** One color, or 2 to 48 color layers.
+3. **Choose your game** in the Game tab. Skip this if it isn't in the list.
+4. **Press Begin Drawing**, then drag the preview into place.
+
+**In Roblox**
+
+5. **Click into Roblox** on an empty spot. It has to be the active window, or nothing gets drawn.
+6. **Press <kbd>Right Alt</kbd>**, let go of the mouse, and it draws.
 
 <kbd>Backslash</kbd> pauses and <kbd>Left Alt</kbd> stops, so don't use Alt+Tab to get into Roblox. You can change the keys in Settings.
 
