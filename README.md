@@ -103,4 +103,4 @@ Questions, bugs or a game you want added: [Discord server](https://discord.gg/D8
 
 **Art:** the blue-haired character is by [TheVoidful](https://thevoidful.newgrounds.com) on Newgrounds. I don't know who made the other two. None of it is my work or covered by the license. If one is yours, message @pluhion and I will credit you or take it down.
 
-**Program:** a fork of [AutoDraw](https://github.com/auto-draw/autodraw) v2.2b by AlexDalas and Siydge, who did not make or endorse this version. Their [license](LICENSE) applies to their code. It also uses Avalonia, SkiaSharp, SharpHook and Newtonsoft.Json (MIT).
+**Program:** a fork of [AutoDraw](https://github.com/auto-draw/autodraw) v2.2b by AlexDalas and Siydge, who did not make or endorse this version. Their [license](LICENSE) applies to their code. The libraries it contains are in the [third-party notices](THIRD-PARTY-NOTICES.md). [Privacy and legal](https://dexxify.github.io/Pluh-Autodraw/privacy.html)
