@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.2/Pluh-Autodraw-v1.1.2.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
+  <a href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.3/Pluh-Autodraw-v1.1.3.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
   &nbsp;
   <a href="https://discord.gg/D8tUbwWE3g"><img src="images/discord.png" alt="Join the Discord" height="46"></a>
 </p>
@@ -12,7 +12,7 @@
   One file for Windows 10 and 11. Nothing to install.<br>
   <a href="#draw-your-first-picture">How to start</a> ·
   <a href="#where-it-works">Where it works</a> ·
-  <a href="https://www.virustotal.com/gui/file/c94eff1e81f694d2d0e5ab31bff8b32befc6beea3037ccd7b6514d3d72c35cc0">VirusTotal scan</a> ·
+  <a href="https://www.virustotal.com/gui/file/4e824847d468b758b08967375a1037c7d850f159737a00775936c6c3dabb7b68">VirusTotal scan</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="#disclaimer">Disclaimer</a>
 </p>

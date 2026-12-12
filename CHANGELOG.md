@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.3
+
+- Number boxes such as the interval no longer put a 0 back when you clear them.
+- A fresh start now draws at the speed shown in the boxes.
+
 ## v1.1.2
 
 - A new logo and app icon.
