@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluh! Autodraw: free auto draw bot for Roblox, MS Paint and more</title>
+<meta name="description" content="Free auto draw bot for Windows. Open an image and your mouse draws it stroke by stroke in Roblox Free Draw, Spray Paint, Space Draw, Blox Art Studio, MS Paint and other games or paint programs.">
+<link rel="canonical" href="https://dexxify.github.io/Pluh-Autodraw/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pluh! Autodraw: free auto draw bot for Windows">
+<meta property="og:description" content="Open an image and your mouse draws it, stroke by stroke. For Roblox drawing games, MS Paint and more.">
+<meta property="og:url" content="https://dexxify.github.io/Pluh-Autodraw/">
+<meta property="og:image" content="https://dexxify.github.io/Pluh-Autodraw/site/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15181C">
+<link rel="icon" href="site/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="site/icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pluh! Autodraw","alternateName":["Pluh Autodraw","Autodraw"],"applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.1.4","description":"Auto draw bot that turns any image into a drawing by moving your mouse, in Roblox drawing games, MS Paint and other programs.","url":"https://dexxify.github.io/Pluh-Autodraw/","downloadUrl":"https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.4/Pluh-Autodraw-v1.1.4.exe","image":"https://dexxify.github.io/Pluh-Autodraw/site/social.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+:root{--bg:#15181c;--panel:#1d2126;--line:#31373f;--text:#f1f5f4;--soft:#b9c2c4;--mint:#3ddab4;--ink:#0c2621;--slant:26px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+a{color:var(--mint);text-underline-offset:3px}
+a:hover{color:#7cf0d3}
+a,button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.4vw,4rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:-.01em}
+h3{font-size:1.2rem}
+p{margin:0;max-width:62ch}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+header{padding:18px 0}
+header .wrap{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap}
+.name{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--text);text-decoration:none;margin-right:auto;min-height:44px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav a:hover{color:var(--text);text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:28px 0 84px}
+.hero p.lead{font-size:1.2rem;color:var(--soft);margin:22px 0 30px}
+.go{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+.btn:hover{background:var(--panel);color:var(--text)}
+.btn:active{transform:translateY(1px)}
+.btn.main{background:var(--mint);border-color:var(--mint);color:var(--ink);font-size:1.1rem}
+.btn.main:hover{background:#62f3d0;border-color:#62f3d0;color:var(--ink)}
+.small{font-size:.95rem;color:var(--soft);margin-top:18px}
+.easel{max-width:430px;width:100%;margin-inline:auto}
+.paper{position:relative;background:#fff;aspect-ratio:710/1000;border-radius:6px;overflow:hidden}
+.paper canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;left:0;top:0;width:30px;height:46px;pointer-events:none;will-change:transform}
+[hidden]{display:none!important}
+.tools{display:flex;align-items:center;gap:10px;margin-top:14px}
+.pics{display:flex}
+.pic{background:none;border:0;padding:0;width:74px;height:56px;margin-right:-14px}
+.pic span{display:block;height:100%;clip-path:polygon(var(--slant) 0,100% 0,calc(100% - var(--slant)) 100%,0 100%);background-size:cover;background-position:50% 22%;opacity:.5;transition:opacity .15s}
+.pic:hover span{opacity:.85}
+.pic[aria-pressed=true] span{opacity:1;border-bottom:5px solid var(--mint)}
+#play{margin-left:auto;background:none;color:var(--text);font:inherit;font-weight:600;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px}
+#play:hover{background:var(--panel)}
+#play:active{transform:translateY(1px)}
+#count{font-size:.95rem;color:var(--soft);margin-top:10px;font-variant-numeric:tabular-nums;min-height:1.6em}
+section{padding:76px 0}
+.band{background:var(--panel)}
+.start{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:52px;align-items:center}
+ol{list-style:none;padding:0;margin:28px 0 24px;counter-reset:s}
+ol li{counter-increment:s;padding:0 0 18px 44px;position:relative;color:var(--soft)}
+ol li b{color:var(--text)}
+ol li::before{content:counter(s);position:absolute;left:0;top:-3px;font-size:1.35rem;font-weight:600;color:var(--mint)}
+kbd{font:600 .9em "Segoe UI",system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:2px 8px;color:var(--text);white-space:nowrap}
+.wide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:40px}
+.pair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:44px;margin-top:56px;align-items:end}
+.wide p,.pair p{color:var(--soft);margin-top:8px}
+.pair h3{margin-top:20px}
+.games{display:flex;flex-wrap:wrap;gap:6px 30px;list-style:none;padding:0;margin:30px 0 26px;font-size:clamp(1.5rem,3.6vw,2.5rem);font-weight:600;line-height:1.25}
+.games li:last-child{color:var(--mint)}
+#works p{color:var(--soft)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{padding:18px 0;font-weight:600;font-size:1.1rem}
+summary:hover{color:var(--mint)}
+details p{padding:0 0 22px;color:var(--soft)}
+.faq{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:44px}
+footer{padding:56px 0 64px;color:var(--soft);font-size:.95rem;background:var(--panel)}
+footer p{margin-bottom:14px;max-width:78ch}
+footer strong{color:var(--text)}
+@media (max-width:860px){
+.hero,.start,.wide,.pair,.faq{grid-template-columns:minmax(0,1fr);gap:34px}
+.hero{padding-bottom:56px}
+section{padding:56px 0}
+.wide,.pair{margin-top:34px}
+header nav{width:100%;justify-content:space-between;gap:0 12px}
+}
+@media (max-width:480px){nav a{font-size:.86rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="name" href="#top"><img src="site/logo.svg" alt="" width="40" height="40">Pluh! Autodraw</a>
+  <nav aria-label="Main">
+    <a href="#start">How to start</a>
+    <a href="#works">Where it works</a>
+    <a href="#questions">Questions</a>
+    <a href="https://github.com/dexxify/Pluh-Autodraw">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>Auto draw any picture in Roblox, MS Paint and more</h1>
+    <p class="lead">Open an image, press a key, and your mouse draws it for you. Stroke by stroke, color by color.</p>
+    <div class="go">
+      <a class="btn main" href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.4/Pluh-Autodraw-v1.1.4.exe">Download for Windows</a>
+      <a class="btn" href="https://discord.gg/D8tUbwWE3g">Join the Discord</a>
+    </div>
+    <p class="small">Free. One file for Windows 10 and 11, nothing to install.<br>
+    Version 1.1.4, with a <a href="https://www.virustotal.com/gui/file/c441cc584e9e217f6ea3e7855c49f33e346887a35f0c6764692d8557c25289a7">VirusTotal scan</a>.</p>
+  </div>
+  <div class="easel">
+    <div class="paper">
+      <canvas id="canvas" width="710" height="1000" role="img" aria-label="An anime portrait being drawn with the strokes Pluh! Autodraw planned for it"></canvas>
+      <svg class="pointer" id="pointer" viewBox="-8 -8 130 190" aria-hidden="true" hidden><path d="M0,0 L0,148 L35,117 L60,172 L91,158 L66,104 L113,100 Z" fill="#fff" stroke="#15181c" stroke-width="14" stroke-linejoin="round" paint-order="stroke"/></svg>
+      <noscript><img src="images/drawing.gif" width="816" height="372" alt="Three anime portraits drawn color by color"></noscript>
+    </div>
+    <div class="tools">
+      <div class="pics" role="group" aria-label="Choose a picture">
+        <button class="pic" data-pic="blue" aria-pressed="true" aria-label="Blue-haired character"><span style="background-image:url(site/blue.png)"></span></button>
+        <button class="pic" data-pic="gray" aria-pressed="false" aria-label="Catgirl in a gray shirt"><span style="background-image:url(site/gray.png)"></span></button>
+        <button class="pic" data-pic="pink" aria-pressed="false" aria-label="Catgirl on pink"><span style="background-image:url(site/pink.png)"></span></button>
+      </div>
+      <button id="play" type="button">Pause</button>
+    </div>
+    <p id="count">These are the app's own strokes, sped up.</p>
+  </div>
+</div>
+
+<section class="band" id="start"><div class="wrap start">
+  <div>
+    <h2>Your first drawing</h2>
+    <ol>
+      <li><b>Open an image</b>, drop it on the window, or paste it.</li>
+      <li><b>Pick one color or color layers</b>, from 2 to 48 colors.</li>
+      <li><b>Choose your game</b> if it is in the list.</li>
+      <li><b>Press Begin Drawing</b> and drag the preview into place.</li>
+      <li><b>Press <kbd>Left Shift</kbd></b> and let go of the mouse.</li>
+    </ol>
+    <p class="small"><kbd>Backslash</kbd> pauses and <kbd>Left Alt</kbd> stops. You can change the keys.</p>
+  </div>
+  <img src="images/app-dark.png" width="2240" height="1440" loading="lazy" alt="The app: a picture split into 16 colors on the left, the settings and the drawing time on the right">
+</div></section>
+
+<section><div class="wrap">
+  <h2>You see it before it draws</h2>
+  <div class="wide">
+    <img src="images/color-layers.png" width="1900" height="940" loading="lazy" alt="Pointing at a pink in the color list marks the pink hair in the picture">
+    <div><h3>Small bright colors survive</h3><p>Eyes stay red instead of turning brown. Point at a color to find it in the picture, or untick it to skip it.</p></div>
+  </div>
+  <div class="pair">
+    <div><img src="images/pick-background.png" width="1900" height="940" loading="lazy" alt="Everything that would be removed as background is marked yellow"><h3>Remove the background in one click</h3><p>What goes is marked first. Transparent PNGs work as they are.</p></div>
+    <div><img src="images/time-left.png" width="1106" height="1026" loading="lazy" alt="A half-finished drawing with a panel that says 0:57 left"><h3>Know how long it takes</h3><p>The time includes color changes and counts down while it draws.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="works"><div class="wrap">
+  <h2>Where it works</h2>
+  <ul class="games"><li>Free Draw</li><li>Spray Paint</li><li>Space Draw</li><li>Blox Art Studio</li><li>MS Paint</li><li>anywhere you draw with the mouse</li></ul>
+  <p>The Roblox games and MS Paint have a ready-made setup that changes colors for you. Those setups expect a maximized window at 1920 x 1080. Everywhere else you can draw in one color right away, or make your own setup in the app.</p>
+</div></section>
+
+<section id="questions"><div class="wrap faq">
+  <h2>Questions</h2>
+  <div>
+    <details open><summary>Can I get banned for using an auto draw bot?</summary><p>It is possible. Some games don't allow auto-drawing and may kick or ban you, so check the rules first. You use the app at your own risk.</p></details>
+    <details><summary>Why does Windows warn me about the file?</summary><p>The app is not code-signed, so Windows doesn't know the publisher. One or two of the roughly 70 scanners on VirusTotal have flagged earlier versions too. Every release links its own scan, so you can check the exact file you download.</p></details>
+    <details><summary>Can it draw in color in a game that is not listed?</summary><p>Yes, if you make a setup for it in the Game tab: you show the app where the colors are and what to click. One color works without a setup.</p></details>
+    <details><summary>Does it run on a phone, a tablet or a Mac?</summary><p>No. It needs a 64-bit Windows 10 or 11 PC, because it moves the real mouse.</p></details>
+    <details><summary>It stopped halfway. Do I have to start over?</summary><p>No. You can pause, stop, or even have a crash, and it carries on from the last finished stroke.</p></details>
+    <details><summary>Where can I report a bug or suggest a game?</summary><p>On the <a href="https://discord.gg/D8tUbwWE3g">Discord server</a>, or as an <a href="https://github.com/dexxify/Pluh-Autodraw/issues">issue on GitHub</a>.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Disclaimer.</strong> I am not responsible for bans, kicks, lost accounts, lost items, lost drawings or anything else that happens because you used this program. It is not made or endorsed by Roblox or Microsoft.</p>
+  <p><strong>Art.</strong> The blue-haired character is by <a href="https://thevoidful.newgrounds.com">TheVoidful</a> on Newgrounds. I don't know who made the other two. If one is yours, message @pluhion on Discord and I will credit you or take it down.</p>
+  <p><strong>Program.</strong> A fork of <a href="https://github.com/auto-draw/autodraw">AutoDraw</a> by AlexDalas and Siydge, who did not make or endorse this version. <a href="https://github.com/dexxify/Pluh-Autodraw/blob/main/CHANGELOG.md">Changelog</a></p>
+</div></footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById('canvas'), ctx = canvas.getContext('2d');
+  const pointer = document.getElementById('pointer'), play = document.getElementById('play'), count = document.getElementById('count');
+  const pics = [...document.querySelectorAll('.pic')], loaded = {}, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const seconds = 16;
+  let job, run = 0, paused = false, last = 0;
+
+  async function load(name) {
+    if (!loaded[name]) {
+      const data = await (await fetch(`site/${name}.json`)).json();
+      const strokes = [];
+      data.layers.forEach((layer, color) => layer.s.forEach(d => {
+        const points = []; let x = 0, y = 0, length = 8;
+        for (let i = 0; i < d.length; i += 2) {
+          x += d[i]; y += d[i + 1]; points.push([x, y]);
+          if (i) length += Math.hypot(d[i], d[i + 1]);
+        }
+        strokes.push({ points, color, css: layer.c, cost: length ** .7 });
+      }));
+      loaded[name] = { strokes, colors: data.layers.length, total: strokes.reduce((sum, s) => sum + s.cost, 0) };
+    }
+    return loaded[name];
+  }
+  function stroke(s) {
+    ctx.strokeStyle = s.css;
+    ctx.beginPath();
+    ctx.moveTo(...s.points[0]);
+    if (s.points.length === 1) ctx.lineTo(s.points[0][0] + .01, s.points[0][1]);
+    for (const p of s.points) ctx.lineTo(...p);
+    ctx.stroke();
+  }
+  function label() {
+    const done = job.at >= job.strokes.length, s = job.strokes[Math.max(0, job.at - 1)];
+    play.textContent = done ? 'Draw it again' : paused ? 'Keep drawing' : 'Pause';
+    pointer.toggleAttribute('hidden', done);
+    count.textContent = done ? `Done: ${job.strokes.length.toLocaleString('en')} strokes in ${job.colors} colors`
+      : `Color ${s.color + 1} of ${job.colors}, stroke ${job.at.toLocaleString('en')} of ${job.strokes.length.toLocaleString('en')}`;
+    const p = s.points[s.points.length - 1], k = canvas.clientWidth / 710;
+    pointer.style.transform = `translate(${p[0] * k - 2}px,${p[1] * k - 2}px)`;
+  }
+  function frame(now, id) {
+    if (id !== run || paused) return;
+    job.spent += Math.min(250, now - last) / 1000 / seconds * job.total;
+    last = now;
+    while (job.at < job.strokes.length && job.used < job.spent) { const s = job.strokes[job.at++]; job.used += s.cost; stroke(s); }
+    label();
+    if (job.at < job.strokes.length) requestAnimationFrame(t => frame(t, id));
+  }
+  function go() { const id = ++run; last = performance.now(); requestAnimationFrame(t => frame(t, id)); }
+  async function start(name, from = 0) {
+    const id = ++run;
+    pics.forEach(b => b.setAttribute('aria-pressed', b.dataset.pic === name));
+    let picture;
+    try { picture = await load(name); } catch { count.textContent = 'The picture could not be loaded. Reload the page to try again.'; return; }
+    if (id !== run) return;
+    job = { ...picture, name, at: 0, used: 0, spent: picture.total * from };
+    paused = false;
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 710, 1000);
+    ctx.lineWidth = 3.9; ctx.lineCap = ctx.lineJoin = 'round';
+    if (still.matches) { job.strokes.forEach(stroke); job.at = job.strokes.length; label(); play.hidden = true; } else go();
+  }
+  pics.forEach(b => b.addEventListener('click', () => start(b.dataset.pic)));
+  play.addEventListener('click', () => {
+    if (!job) return;
+    if (job.at >= job.strokes.length) return start(job.name);
+    paused = !paused; label(); if (!paused) go();
+  });
+  // The lightest colors come first and barely show on white, so a visitor joins partway through.
+  start('blue', .45);
+})();
+</script>
+</body>
+</html>

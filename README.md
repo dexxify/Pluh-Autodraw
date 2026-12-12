@@ -2,6 +2,8 @@
   <img src="images/banner.png" alt="Pluh! Autodraw. Your mouse draws any picture, stroke by stroke. Three anime portraits, each half finished and half bare pen strokes." width="100%">
 </p>
 
+<h3 align="center">Free auto draw bot for Windows: turns any image into a drawing in Roblox, MS Paint and more</h3>
+
 <p align="center">
   <a href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.4/Pluh-Autodraw-v1.1.4.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
   &nbsp;
@@ -10,6 +12,7 @@
 
 <p align="center">
   One file for Windows 10 and 11. Nothing to install.<br>
+  <a href="https://dexxify.github.io/Pluh-Autodraw/">Website</a> ·
   <a href="#draw-your-first-picture">How to start</a> ·
   <a href="#where-it-works">Where it works</a> ·
   <a href="https://www.virustotal.com/gui/file/c441cc584e9e217f6ea3e7855c49f33e346887a35f0c6764692d8557c25289a7">VirusTotal scan</a> ·
