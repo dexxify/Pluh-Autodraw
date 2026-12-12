@@ -5,7 +5,7 @@
 <h3 align="center">Free Roblox auto draw bot for Windows: your mouse draws any image in Free Draw, Spray Paint and more</h3>
 
 <p align="center">
-  <a href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.5/Pluh-Autodraw-v1.1.5.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
+  <a href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.2.0/Pluh-Autodraw-v1.2.0.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
   &nbsp;
   <a href="https://discord.gg/D8tUbwWE3g"><img src="images/discord.png" alt="Join the Discord" height="46"></a>
 </p>
@@ -15,7 +15,7 @@
   <a href="https://dexxify.github.io/Pluh-Autodraw/">Website</a> ·
   <a href="#draw-your-first-picture">How to start</a> ·
   <a href="#where-it-works">Where it works</a> ·
-  <a href="https://www.virustotal.com/gui/file/88034e8e97974baa0ffed73266b2ea3a1020a7280b655c2e5c1a0b19a7e2545c">VirusTotal scan</a> ·
+  <a href="https://www.virustotal.com/gui/file/5557d948413eea862cfc2a2c824be5b4e5587490735ab30fe93ba08149c68d7b">VirusTotal scan</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="#disclaimer">Disclaimer</a>
 </p>
@@ -77,6 +77,10 @@
 
 <br clear="both">
 
+<img src="images/themes.webp" alt="The app in four themes: Rainy Night, Kiki, Storybook and Ginger Cat" width="100%">
+
+**Twelve looks.** Some have rain, snow or petals that move. One click to change.
+
 ## Where it works
 
 **Made for Roblox drawing games.** These have a ready-made setup that changes colors and layers for you:
@@ -92,6 +96,7 @@ The ready-made setups expect Roblox maximized at 1920 x 1080.
 
 - **Windows may warn you** about an unknown publisher, because the program is not code-signed.
 - **Check it yourself:** the release notes have a VirusTotal scan and a SHA-256 checksum.
+- **Updates:** the app tells you when a new version is out and installs it with one click.
 - **The source code is not published.** Your settings are in `%LOCALAPPDATA%\AutoDraw`.
 
 ## Disclaimer
@@ -107,6 +112,6 @@ The ready-made setups expect Roblox maximized at 1920 x 1080.
 
 Questions, bugs or a game you want added: [Discord server](https://discord.gg/D8tUbwWE3g), or **@pluhion** on Discord. New in each version: [changelog](CHANGELOG.md).
 
-**Art:** the blue-haired character is by [TheVoidful](https://thevoidful.newgrounds.com) on Newgrounds. I don't know who made the other two. None of it is my work or covered by the license. If one is yours, message @pluhion and I will credit you or take it down.
+**Art:** the blue-haired character is by [TheVoidful](https://thevoidful.newgrounds.com) on Newgrounds. I don't know who made the other two. None of it is my work or covered by the license. If one is yours, message @pluhion and I will credit you or take it down. The theme pictures are by David Revoy ([credits](themes/CREDITS.md)).
 
 **Program:** a fork of [AutoDraw](https://github.com/auto-draw/autodraw) v2.2b by AlexDalas and Siydge, who did not make or endorse this version. Their [license](LICENSE) applies to their code. The libraries it contains are in the [third-party notices](THIRD-PARTY-NOTICES.md). [Privacy and legal](https://dexxify.github.io/Pluh-Autodraw/privacy.html)

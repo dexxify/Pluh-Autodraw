@@ -18,7 +18,7 @@
 <link rel="icon" href="site/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="site/icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pluh! Autodraw","alternateName":["Pluh Autodraw","Autodraw"],"applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.1.5","description":"Auto draw bot that turns any image into a drawing by moving your mouse, made for Roblox drawing games.","url":"https://dexxify.github.io/Pluh-Autodraw/","downloadUrl":"https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.5/Pluh-Autodraw-v1.1.5.exe","image":"https://dexxify.github.io/Pluh-Autodraw/site/social.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pluh! Autodraw","alternateName":["Pluh Autodraw","Autodraw"],"applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.2.0","description":"Auto draw bot that turns any image into a drawing by moving your mouse, made for Roblox drawing games.","url":"https://dexxify.github.io/Pluh-Autodraw/","downloadUrl":"https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.2.0/Pluh-Autodraw-v1.2.0.exe","image":"https://dexxify.github.io/Pluh-Autodraw/site/social.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <link rel="preload" href="site/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -138,6 +138,16 @@ section{position:relative;padding:clamp(56px,7.4vw,112px) var(--pad)}
 .time{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;margin-top:clamp(64px,9vw,130px)}
 .time p{margin-top:22px;max-width:30em}
 .time .shot{position:relative;aspect-ratio:1106/940;--cut:clamp(30px,6vw,90px)}
+.themes{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.looks{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:30px 6px 0}
+.js .looks{display:grid}
+.looks button{position:relative;isolation:isolate;min-height:48px;padding:4px 10px;border:0;background:none;color:var(--t);font-size:1rem;font-weight:900;line-height:1.15}
+.looks button::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--s);box-shadow:inset 0 0 0 3px var(--ink);transform:skewX(-8deg);transition:transform .2s var(--snap),background .16s}
+.looks button:hover::before{transform:skewX(-8deg) translateY(-3px)}
+.looks button[aria-pressed=true]{color:var(--o)}
+.looks button[aria-pressed=true]::before{background:var(--a);box-shadow:inset 0 0 0 5px var(--ink)}
+.app{position:relative;border:5px solid var(--ink);background:var(--ink);aspect-ratio:1120/720}
+.app img{position:absolute;inset:0;width:100%;height:100%}
 .intro{margin-top:26px;max-width:38em}
 
 /* Pink: the games */
@@ -203,6 +213,7 @@ nav{gap:0 22px;font-size:1rem}
 .key button{font-size:.84rem;min-width:80%}
 .her canvas{clip-path:none}
 .ink,.time,.end{grid-template-columns:minmax(0,1fr)}
+.looks{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pic{max-width:none;width:calc(100% + var(--pad))}
 .pink{min-height:0;padding-bottom:0}
 .pink .words{width:auto}
@@ -231,10 +242,10 @@ html{scroll-behavior:auto}
     <h1>Auto draw any picture in Roblox</h1>
     <p>Open an image, press a key, and watch your mouse do the drawing.</p>
     <div class="go">
-      <a class="btn" href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.5/Pluh-Autodraw-v1.1.5.exe">Download for Windows</a>
+      <a class="btn" href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.2.0/Pluh-Autodraw-v1.2.0.exe">Download for Windows</a>
       <a class="btn thin" href="https://discord.gg/D8tUbwWE3g">Join the Discord</a>
     </div>
-    <p class="fine">Free. One file, nothing to install. Version 1.1.5, <a href="https://www.virustotal.com/gui/file/88034e8e97974baa0ffed73266b2ea3a1020a7280b655c2e5c1a0b19a7e2545c">scanned by VirusTotal</a>.</p>
+    <p class="fine">Free. One file, nothing to install. Version 1.2.0, <a href="https://www.virustotal.com/gui/file/5557d948413eea862cfc2a2c824be5b4e5587490735ab30fe93ba08149c68d7b">scanned by VirusTotal</a>.</p>
   </div>
   <div class="status"><span id="count">These are the app's own strokes, sped up.</span><button id="play" type="button">Pause</button></div>
   <div class="her"><canvas id="her" width="1420" height="2000" role="img" aria-label="A catgirl being drawn live with the 5,459 strokes the app planned for her"></canvas>
@@ -285,6 +296,10 @@ html{scroll-behavior:auto}
     <div class="shot left2"><div class="frame"><div><img class="fill" src="site/time-left.webp" width="1106" height="1026" loading="lazy" decoding="async" alt="A half-finished drawing with a panel that says 0:57 left, layer 13 of 14" style="object-position:50% 100%"></div></div></div>
     <div><h2>You know when it's done</h2><p>The time counts everything, color changes included, and runs down while it draws. Pause it, stop it, or have a crash: it picks up at the last finished stroke.</p></div>
   </div>
+  <div class="time themes" id="themes">
+    <div><h2>Twelve looks</h2><p>One click changes the whole app. In some, it rains or snows behind your work.</p><div class="looks" role="group" aria-label="Themes of the app"><button type="button" data-look="rainy-night" aria-pressed="true" style="--s:#181D3A;--t:#EEF0FF;--a:#F2C14E;--o:#2A1E00">Rainy Night</button><button type="button" data-look="kiki" aria-pressed="false" style="--s:#F4FCFF;--t:#1E3A48;--a:#CB3570;--o:#FFFFFF">Kiki</button><button type="button" data-look="ginger-cat" aria-pressed="false" style="--s:#FFF9F5;--t:#4A2A22;--a:#C2451B;--o:#FFFFFF">Ginger Cat</button><button type="button" data-look="sakura" aria-pressed="false" style="--s:#FFF5F8;--t:#43202E;--a:#C2255C;--o:#FFFFFF">Sakura</button><button type="button" data-look="balloons" aria-pressed="false" style="--s:#0C4746;--t:#F1FFFB;--a:#FF8585;--o:#3A0508">Heart Balloons</button><button type="button" data-look="storybook" aria-pressed="false" style="--s:#261833;--t:#F8EEFF;--a:#FFB03A;--o:#2E1700">Storybook</button><button type="button" data-look="winter" aria-pressed="false" style="--s:#0C2D39;--t:#EAFBFF;--a:#7FE3F5;--o:#04252D">Winter</button><button type="button" data-look="lotus-lake" aria-pressed="false" style="--s:#121F52;--t:#F0F3FF;--a:#FF8FA3;--o:#3B0614">Lotus Lake</button><button type="button" data-look="cozy" aria-pressed="false" style="--s:#FBF5E8;--t:#3B2A1A;--a:#47701F;--o:#FFFFFF">Cozy</button><button type="button" data-look="midnight" aria-pressed="false" style="--s:#0B0C10;--t:#F4F6FA;--a:#6EA8FF;--o:#04152F">Midnight</button><button type="button" data-look="dark" aria-pressed="false" style="--s:#242424;--t:#F2F2F2;--a:#3DDAB4;--o:#06211A">Dark</button><button type="button" data-look="light" aria-pressed="false" style="--s:#F6F6F6;--t:#1A1A1A;--a:#0A7A5F;--o:#FFFFFF">Light</button></div></div>
+    <div class="app"><img id="look" src="site/themes/rainy-night.webp" width="1120" height="720" loading="lazy" decoding="async" alt="The app in the theme Rainy Night"></div>
+  </div>
 </section>
 
 <section class="pink" id="games">
@@ -303,20 +318,21 @@ html{scroll-behavior:auto}
     <details><summary>Why does Windows warn me about the file?</summary><p>The app is not code-signed, so Windows doesn't know the publisher. One or two of the roughly 70 scanners on VirusTotal have flagged earlier versions too. Every release links its own scan, so you can check the exact file you download.</p></details>
     <details><summary>Can it draw in color in a game that is not listed?</summary><p>Yes, if you make a setup for it in the Game tab: you show the app where the colors are and what to click. One color works without a setup.</p></details>
     <details><summary>Does it run on a phone, a tablet or a Mac?</summary><p>No. It needs a 64-bit Windows 10 or 11 PC, because it moves the real mouse.</p></details>
+    <details><summary>How do I get a new version?</summary><p>The app tells you when one is out and installs it when you click Update now. Version 1.1.5 and older can't do that yet, so download it here once. Your settings are kept.</p></details>
     <details><summary>It stopped halfway. Do I have to start over?</summary><p>No. You can pause, stop, or even have a crash, and it carries on from the last finished stroke.</p></details>
     <details><summary>Where can I report a bug or suggest a game?</summary><p>On the <a href="https://discord.gg/D8tUbwWE3g">Discord server</a>, or as an <a href="https://github.com/dexxify/Pluh-Autodraw/issues">issue on GitHub</a>.</p></details>
   </div>
 </section>
 
 <section class="end" id="end">
-  <div><h2>Go draw something</h2><a class="btn" href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.1.5/Pluh-Autodraw-v1.1.5.exe">Download for Windows</a></div>
+  <div><h2>Go draw something</h2><a class="btn" href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.2.0/Pluh-Autodraw-v1.2.0.exe">Download for Windows</a></div>
   <svg viewBox="50 60 440 440" aria-hidden="true"><path class="line" pathLength="1" d="M424,276 C426,244 417,214 412,178 L404,106 C402,88 388,83 376,93 L319,139 Q256,122 193,139 L136,93 C124,83 110,88 108,106 L100,178 C95,214 86,244 88,284 C92,352 132,392 198,402 C236,408 272,408 306,403" fill="none" stroke="#121016" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/><g class="rest"><ellipse cx="186" cy="252" rx="19" ry="25"/><ellipse cx="326" cy="252" rx="19" ry="25"/><path d="M226,302 Q241,322 256,304 Q271,322 286,302" fill="none" stroke="#121016" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g><g class="rest"><g class="cur"><g transform="translate(286,296) scale(1.9)"><path d="M22,12 C14,10 10,15 12,23 L26,80 C29,92 41,93 47,83 L54,71 C57,66 61,62 66,59 L82,50 C92,44 91,33 80,29 Z" fill="#fff" stroke="#121016" stroke-width="8" stroke-linejoin="round"/></g></g></g></svg>
 </section>
 </main>
 
 <footer class="dark">
   <p><b>Use it at your own risk.</b> I am not responsible for bans, kicks, lost accounts, lost items, lost drawings or anything else that happens because you used this program. It is not made or endorsed by Roblox.</p>
-  <p><b>Art.</b> The cyan-haired character is by <a href="https://thevoidful.newgrounds.com">TheVoidful</a> on Newgrounds. I don't know who made the other two. If one is yours, message @pluhion on Discord and I will credit you or take it down.</p>
+  <p><b>Art.</b> The cyan-haired character is by <a href="https://thevoidful.newgrounds.com">TheVoidful</a> on Newgrounds. I don't know who made the other two. If one is yours, message @pluhion on Discord and I will credit you or take it down. The theme pictures are by <a href="https://github.com/dexxify/Pluh-Autodraw/blob/main/themes/CREDITS.md">David Revoy</a>.</p>
   <p><b>Program.</b> A fork of <a href="https://github.com/auto-draw/autodraw">AutoDraw</a> by AlexDalas and Siydge, who did not make or endorse this version.</p>
   <p><a href="privacy.html">Privacy and legal</a> &nbsp; <a href="https://github.com/dexxify/Pluh-Autodraw/blob/main/CHANGELOG.md">Changelog</a> &nbsp; <a href="https://discord.gg/D8tUbwWE3g">Discord</a></p>
 </footer>
@@ -464,6 +480,22 @@ html{scroll-behavior:auto}
     const dots = canvas.dataset.move === 'stipple';
     drawing(canvas, pen(canvas, all.w, dots ? 3 : 1.25), all[canvas.dataset.move].map(s => ({ ...unpack(s), css: '#121016' })), 4.5, { from: .25 });
   })).catch(() => {}));
+
+  // The app in another theme. It fades in once its picture is there.
+  const looks = [...document.querySelectorAll('[data-look]')]; let wanted;
+  const mark = b => looks.forEach(x => x.setAttribute('aria-pressed', x === b));
+  looks.forEach(b => b.onclick = () => {
+    const now = $('look'), before = looks.find(x => x.getAttribute('aria-pressed') === 'true'), next = new Image(1120, 720);
+    if (b === before) return;
+    wanted = b; mark(b);
+    next.alt = `The app in the theme ${b.textContent}`; next.src = `site/themes/${b.dataset.look}.webp`;
+    next.decode().then(() => {
+      if (wanted !== b) return;
+      now.removeAttribute('id'); next.id = 'look'; now.after(next);
+      const fade = next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: still ? 1 : 260, easing: 'ease-out' });
+      fade.onfinish = () => now.remove();
+    }, () => { if (wanted === b) mark(looks.find(x => now.src.includes(`/${x.dataset.look}.`))); });
+  });
 
   // The catgirl on pink
   const she = $('she');

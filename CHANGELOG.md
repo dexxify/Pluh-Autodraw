@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.2.0
+
+- **New themes.** Ten new looks with drawn characters, cats, snow and rain. Click one and it is on. They are downloaded from GitHub when you pick them, so the app stays small.
+- **Updates in the app.** It tells you when a new version is out and installs it with one click.
+- **Placing the picture** now shows your start and stop keys, and has an X to cancel.
+- The mouse wheel over a closed list scrolls the page and no longer changes the choice.
+- A new interval set while paused counts as soon as you resume, also in the middle of a stroke.
+- Softer look with short, smooth movements. They are off when Windows animations are off.
+- The theme code editor is gone. Themes made with it no longer load.
+
 ## v1.1.5
 
 - The start key is Right Alt by default.

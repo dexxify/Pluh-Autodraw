@@ -22,18 +22,12 @@ Pluh! Autodraw is a fork of [AutoDraw](https://github.com/auto-draw/autodraw) v2
 ## MIT
 
 - **.NET 8 runtime**, Copyright (c) .NET Foundation and Contributors. Its own notices: [dotnet-notices.txt](licenses/dotnet-notices.txt).
-- **Avalonia 11.2.4, Avalonia.Controls.ColorPicker 11.2.4, Avalonia.Controls.DataGrid 11.2.4, Avalonia.Desktop 11.2.4, Avalonia.Diagnostics 11.2.4, Avalonia.Fonts.Inter 11.2.4, Avalonia.FreeDesktop 11.2.4, Avalonia.Markup.Xaml.Loader 11.2.4, Avalonia.Native 11.2.4, Avalonia.ReactiveUI 11.2.4, Avalonia.Remote.Protocol 11.2.4, Avalonia.Skia 11.2.4, Avalonia.Themes.Fluent 11.2.4, Avalonia.Themes.Simple 11.2.4, Avalonia.Win32 11.2.4, Avalonia.X11 11.2.4**. Copyright 2013-2025 (c) The AvaloniaUI Project.
-- **HarfBuzzSharp 7.3.0.3, HarfBuzzSharp.NativeAssets.Win32 7.3.0.3, Microsoft.Win32.SystemEvents 9.0.2, SkiaSharp 2.88.9, SkiaSharp.NativeAssets.Win32 2.88.9, System.IO.Pipelines 8.0.0**. (c) Microsoft Corporation. All rights reserved. Notices for Skia and HarfBuzz: [SkiaSharp-notices.txt](licenses/SkiaSharp-notices.txt).
-- **Avalonia.AvaloniaEdit 11.1.0, AvaloniaEdit.TextMate 11.1.0**. Copyright 2017-2024 (c) The AvaloniaUI Project.
+- **Avalonia 11.2.4, Avalonia.Controls.ColorPicker 11.2.4, Avalonia.Controls.DataGrid 11.2.4, Avalonia.Desktop 11.2.4, Avalonia.Diagnostics 11.2.4, Avalonia.Fonts.Inter 11.2.4, Avalonia.FreeDesktop 11.2.4, Avalonia.Native 11.2.4, Avalonia.ReactiveUI 11.2.4, Avalonia.Remote.Protocol 11.2.4, Avalonia.Skia 11.2.4, Avalonia.Themes.Fluent 11.2.4, Avalonia.Themes.Simple 11.2.4, Avalonia.Win32 11.2.4, Avalonia.X11 11.2.4**. Copyright 2013-2025 (c) The AvaloniaUI Project.
+- **HarfBuzzSharp 7.3.0.3, HarfBuzzSharp.NativeAssets.Win32 7.3.0.3, SkiaSharp 2.88.9, SkiaSharp.NativeAssets.Win32 2.88.9, System.IO.Pipelines 8.0.0**. (c) Microsoft Corporation. All rights reserved. Notices for Skia and HarfBuzz: [SkiaSharp-notices.txt](licenses/SkiaSharp-notices.txt).
 - **ReactiveUI 20.1.1, Splat 15.1.1**. Copyright (c) .NET Foundation and Contributors.
-- **TextMateSharp 1.0.66, TextMateSharp.Grammars 1.0.66**. Copyright (c) Daniel Peñalba.
-- **AsyncImageLoader.Avalonia 3.3.0**. Copyright (c) AsyncImageLoader.Avalonia contributors.
-- **ColorTextBlock.Avalonia 11.0.2**. Copyright (c) 2020 whistyun.
 - **DynamicData 8.4.1**. Copyright (c) Roland Pheasant 2011-2024.
-- **Markdown.Avalonia.Tight 11.0.2**. Copyright (c) 2010 Bevan Arps, 2020 whistyun.
 - **MicroCom.Runtime 0.11.0**. Copyright 2021 (c) Nikita Tsukanov.
 - **Newtonsoft.Json 13.0.3**. Copyright (c) James Newton-King 2008.
-- **Onigwrap 1.0.6**. Copyright (c) 2024 Aikawa Yataro. Notices for Oniguruma: [Onigwrap-notices.txt](licenses/Onigwrap-notices.txt).
 - **SharpHook 5.3.8**. (c) 2021 Anatoliy Pylypchuk.
 - **SimWinMouse 1.0.3**. Copyright (c) 2017 David Rieman.
 - **System.Reactive 6.0.1**. Copyright (c) .NET Foundation and Contributors.
