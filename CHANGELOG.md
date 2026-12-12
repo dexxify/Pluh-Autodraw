@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.2
+
+- A new logo and app icon.
+- The file name now includes the version.
+- Newer .NET runtime (8.0.34) with the latest security fixes.
+
 ## v1.1.1
 
 - **Time left while drawing.** The panel next to the drawing now counts down to the end of the whole drawing. It follows the strokes as they are drawn and waits while you pause.
