@@ -393,7 +393,12 @@ html{scroll-behavior:auto}
   function glide(x, y, done) {
     hand.toX = x; hand.toY = y;
     if (done !== hand.done) { hand.done = done; pointer.classList.remove('yay'); }
-    if (still || !hand.last) { hand.x = x; hand.y = y; }
+    // While drawing, the pointer sits exactly where the last stroke ended, like the real mouse.
+    if (still || !hand.last || !done) {
+      hand.x = x; hand.y = y; hand.tilt = 0;
+      pointer.style.transform = `translate(${x}px,${y}px)`;
+      if (!done) { hand.last = performance.now(); return; }
+    }
     if (!hand.on) { hand.on = true; hand.last = performance.now(); requestAnimationFrame(follow); }
   }
   function follow(now) {
