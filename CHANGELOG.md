@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.1
+
+- Fixed a crash when starting a drawing.
+- Errors are now shown and saved in crash.txt, so they can be reported.
+
 ## v1.2.0
 
 - **New themes.** Ten new looks with drawn characters, cats, snow and rain. Click one and it is on. They are downloaded from GitHub when you pick them, so the app stays small.

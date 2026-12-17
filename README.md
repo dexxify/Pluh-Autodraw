@@ -5,7 +5,7 @@
 <h3 align="center">Free Roblox auto draw bot for Windows: your mouse draws any image in Free Draw, Spray Paint and more</h3>
 
 <p align="center">
-  <a href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.2.0/Pluh-Autodraw-v1.2.0.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
+  <a href="https://github.com/dexxify/Pluh-Autodraw/releases/download/v1.2.1/Pluh-Autodraw-v1.2.1.exe"><img src="images/download.png" alt="Download for Windows" height="46"></a>
   &nbsp;
   <a href="https://discord.gg/D8tUbwWE3g"><img src="images/discord.png" alt="Join the Discord" height="46"></a>
 </p>
@@ -15,7 +15,7 @@
   <a href="https://dexxify.github.io/Pluh-Autodraw/">Website</a> ·
   <a href="#draw-your-first-picture">How to start</a> ·
   <a href="#where-it-works">Where it works</a> ·
-  <a href="https://www.virustotal.com/gui/file/5557d948413eea862cfc2a2c824be5b4e5587490735ab30fe93ba08149c68d7b">VirusTotal scan</a> ·
+  <a href="https://www.virustotal.com/gui/file/ec707e6395ef56ce418a99e10fd6fa3e3e917112861994171c2a369a168e4e30">VirusTotal scan</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="#disclaimer">Disclaimer</a>
 </p>
